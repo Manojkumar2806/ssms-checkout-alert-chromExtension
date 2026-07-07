@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "SSMS Timer Alert",
+  "version": "1.0",
+  "description": "Alerts when the SSMS check-in timer stops counting or goes off.",
+  "permissions": [
+    "notifications",
+    "offscreen",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://ssms.saranv.in/*",
+    "*://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*/*",
+        "http://localhost/*",
+        "http://127.0.0.1/*"
+      ],
+      "js": [
+        "content_script.js"
+      ],
+      "run_at": "document_end",
+      "all_frames": true
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "128": "icon.png"
+    }
+  },
+  "icons": {
+    "128": "icon.png"
+  }
+}
